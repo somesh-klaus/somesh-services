@@ -1,4 +1,5 @@
 __pycache__/
+backup-original/
 *.py[cod]
 somesh-services-website.zip
 .env

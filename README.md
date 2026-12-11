@@ -16,7 +16,7 @@ Open index.html directly, or run `python -m http.server 8081` in this folder and
 - Filters, mobile navigation and enquiry preparation: script.js
 - Images: images/
 
-The original three files are preserved in backup-original/.
+Local backups in backup-original/ are excluded from Git.
 
 ## Enquiries
 Existing project contact details are retained: +91 98411 76652 and someshservices2020@gmail.com. The form validates required fields and prepares WhatsApp/email links. Visitors review and send the message in their chosen application. There is no booking database, payment flow or automated message sending.
