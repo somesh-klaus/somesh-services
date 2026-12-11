@@ -1,0 +1,5 @@
+Built-in image generation edit prompt:
+Edit the projector category image by replacing only its blank screen with a dark teal and gold Somesh Services banner inspired by the supplied shop banner. Use large cream serif text on two lines: Somesh / Services; subtitle AV RENTAL & SALES; glowing gold lens motif and amber beam. Preserve the projector, frame, stand, perspective and transparent background. Omit phone, email and equipment list for thumbnail legibility.
+
+Saved asset: images/category-projectors-branded.png
+Homepage and build_site.py updated; deployment ZIP refreshed.
