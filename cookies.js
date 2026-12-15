@@ -17,19 +17,33 @@ function writeCookie(name, value, age = cookieLifetime) {
 }
 
 if (cookiePanel && cookieSettings) {
-  const choice = readCookie('somesh_cookie_choice');
+  const categoryBox = document.querySelector('#remember-category');
+  const analyticsBox = document.querySelector('#allow-analytics');
+  const analyticsCookie = 'somesh_analytics';
+  function restoreChoices() {
+    categoryBox.checked = readCookie('somesh_cookie_choice') === 'allow';
+    analyticsBox.checked = readCookie(analyticsCookie) === 'yes';
+  }
+  restoreChoices();
   cookieSettings.hidden = false;
-  cookiePanel.hidden = choice === 'allow' || choice === 'essential';
+  cookiePanel.hidden = ['yes', 'no'].includes(readCookie(analyticsCookie));
+  if (analyticsBox.checked) window.someshAnalytics?.start();
   cookieSettings.addEventListener('click', () => {
+    restoreChoices();
     cookiePanel.hidden = false;
-    cookiePanel.querySelector('button').focus();
+    categoryBox.focus();
   });
   cookiePanel.addEventListener('click', event => {
-    const selected = event.target.closest('[data-cookie-choice]')?.dataset.cookieChoice;
-    if (!selected) return;
-    writeCookie('somesh_cookie_choice', selected);
-    if (selected === 'essential') writeCookie('somesh_equipment_filter', '', 0);
+    const choice = event.target.closest('[data-cookie-choice]')?.dataset.cookieChoice;
+    if (!choice) return;
+    const remember = choice === 'save' && categoryBox.checked;
+    const measure = choice === 'save' && analyticsBox.checked;
+    writeCookie('somesh_cookie_choice', remember ? 'allow' : 'essential');
+    if (!remember) writeCookie('somesh_equipment_filter', '', 0);
+    writeCookie(analyticsCookie, measure ? 'yes' : 'no');
     cookiePanel.hidden = true;
     cookieSettings.focus({preventScroll: true});
+    if (measure) window.someshAnalytics?.start();
+    else window.someshAnalytics?.stop();
   });
 }

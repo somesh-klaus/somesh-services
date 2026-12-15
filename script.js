@@ -42,6 +42,7 @@ if (form) {
     const message = 'Hello Somesh Services, I would like a quote.\n\n'+Object.entries(labels).filter(([key])=>String(data.get(key)||'').trim()).map(([key,label])=>`${label}: ${String(data.get(key)).trim()}`).join('\n');
     document.querySelector('#send-whatsapp').href = 'https://wa.me/919841176652?text='+encodeURIComponent(message);
     document.querySelector('#send-email').href = 'mailto:someshservices2020@gmail.com?subject='+encodeURIComponent('Equipment enquiry — '+(data.get('equipment') || 'Somesh Services'))+'&body='+encodeURIComponent(message);
+    window.someshAnalytics?.track('quote_prepared');
     const result = document.querySelector('#form-result'); result.hidden = false; result.scrollIntoView({block:'nearest',behavior:'smooth'});
   });
 }
