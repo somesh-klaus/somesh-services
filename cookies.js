@@ -20,14 +20,24 @@ if (cookiePanel && cookieSettings) {
   const categoryBox = document.querySelector('#remember-category');
   const analyticsBox = document.querySelector('#allow-analytics');
   const analyticsCookie = 'somesh_analytics';
-  function restoreChoices() {
-    categoryBox.checked = readCookie('somesh_cookie_choice') === 'allow';
-    analyticsBox.checked = readCookie(analyticsCookie) === 'yes';
+  const saveButton = cookiePanel.querySelector('[data-cookie-choice="save"]');
+  function updateButton() {
+    saveButton.textContent = categoryBox.checked && analyticsBox.checked
+      ? 'Accept both' : 'Save choices';
   }
+  function restoreChoices() {
+    const category = readCookie('somesh_cookie_choice');
+    const analytics = readCookie(analyticsCookie);
+    const firstVisit = !category && !analytics;
+    categoryBox.checked = firstVisit || category === 'allow';
+    analyticsBox.checked = firstVisit || analytics === 'yes';
+    updateButton();
+  }
+  cookiePanel.addEventListener('change', updateButton);
   restoreChoices();
   cookieSettings.hidden = false;
   cookiePanel.hidden = ['yes', 'no'].includes(readCookie(analyticsCookie));
-  if (analyticsBox.checked) window.someshAnalytics?.start();
+  if (readCookie(analyticsCookie) === 'yes') window.someshAnalytics?.start();
   cookieSettings.addEventListener('click', () => {
     restoreChoices();
     cookiePanel.hidden = false;
