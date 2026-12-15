@@ -52,6 +52,8 @@ def metadata(file, origin):
                      f'<meta property="og:url" content="{url}">',
                      f'<meta property="og:image" content="{escape(origin)}/images/hero-av-setup.png">'])
     if file == 'index.html':
+        if origin == 'https://somesh-klaus.github.io/somesh-services':
+            tags.append('<meta name="google-site-verification" content="NviGBRXtS5fPYv84qTcRQnGbEUW79fD-T7pbLkVIpEg">')
         tags.append('<script type="application/ld+json">'+json.dumps(company)+'</script>')
     return '\n'.join(tags)
 
